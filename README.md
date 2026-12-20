@@ -80,7 +80,7 @@ Executable settings accept a command name or an absolute path without flags. Set
 
 ### Trouble starting a CLI?
 
-Run **OpenCode V2: Check Installation** to check the selected executable. If a running OpenCode service and CLI have different versions, the extension blocks a new launch to protect active sessions. Select a matching executable or align the versions before retrying. [Troubleshooting and support](SUPPORT.md)
+Run **OpenCode V2: Check Installation** to check the selected executable. If the running OpenCode service and CLI have different versions, the extension blocks a new launch to protect active sessions. [Find the matching executable on Windows, macOS or Linux](SUPPORT.md#find-the-right-opencode-executable) or see [other troubleshooting steps](SUPPORT.md).
 
 ## Privacy and development
 
