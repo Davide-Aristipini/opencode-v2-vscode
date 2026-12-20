@@ -1,8 +1,8 @@
 {
   "name": "opencode-v2-community-terminal",
   "displayName": "OpenCode V2 Community Terminal",
-  "description": "Use the OpenCode V2 terminal interface directly inside Visual Studio Code.",
-  "version": "0.1.3",
+  "description": "Open OpenCode V2, Codex CLI or Claude Code beside your editor. Switch sessions, resume work and insert file references from VS Code.",
+  "version": "0.2.0",
   "publisher": "OpenCodeV2Community",
   "icon": "images/icon.png",
   "pricing": "Free",
@@ -28,24 +28,58 @@
   ],
   "keywords": [
     "opencode",
+    "codex",
+    "claude",
     "ai",
     "assistant",
     "terminal"
   ],
-  "activationEvents": [
-    "onCommand:opencodeV2.open",
-    "onCommand:opencodeV2.openNew",
-    "onCommand:opencodeV2.addContext",
-    "onCommand:opencodeV2.checkInstallation"
-  ],
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": { "supported": false }
+  },
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "opencodeV2.open",
-        "title": "Open or Focus OpenCode",
+        "title": "Open or Focus Assistant",
         "category": "OpenCode V2",
         "icon": "$(terminal)"
+      },
+      {
+        "command": "opencodeV2.selectAssistant",
+        "title": "Choose Assistant and Open",
+        "category": "OpenCode V2",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "opencodeV2.openOpenCode",
+        "title": "Open OpenCode V2",
+        "category": "OpenCode V2"
+      },
+      {
+        "command": "opencodeV2.openCodex",
+        "title": "Open Codex CLI",
+        "category": "OpenCode V2"
+      },
+      {
+        "command": "opencodeV2.openClaude",
+        "title": "Open Claude Code",
+        "category": "OpenCode V2"
+      },
+      {
+        "command": "opencodeV2.resume",
+        "title": "Resume Last Session",
+        "category": "OpenCode V2",
+        "icon": "$(history)"
+      },
+      {
+        "command": "opencodeV2.switchSession",
+        "title": "Switch Terminal Session",
+        "category": "OpenCode V2"
       },
       {
         "command": "opencodeV2.openNew",
@@ -58,7 +92,7 @@
       },
       {
         "command": "opencodeV2.addContext",
-        "title": "Add Current File or Selection",
+        "title": "Add File or Selection",
         "category": "OpenCode V2"
       },
       {
@@ -71,20 +105,30 @@
       "editor/title": [
         {
           "command": "opencodeV2.openNew",
+          "alt": "opencodeV2.selectAssistant",
           "group": "navigation@99"
         }
       ],
-      "terminal/title": [
+      "view/title": [
         {
           "command": "opencodeV2.openNew",
+          "alt": "opencodeV2.selectAssistant",
+          "when": "view == terminal",
           "group": "navigation@99"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "opencodeV2.addContext",
+          "group": "opencode@1",
+          "when": "!explorerResourceIsFolder && (resourceScheme == file || resourceScheme == vscode-remote)"
         }
       ],
       "editor/context": [
         {
           "command": "opencodeV2.addContext",
           "group": "opencode@1",
-          "when": "editorTextFocus"
+          "when": "resourceScheme == file || resourceScheme == vscode-remote"
         }
       ]
     },
@@ -111,18 +155,37 @@
       "properties": {
         "opencodeV2.executablePath": {
           "type": "string",
+          "scope": "machine",
           "default": "opencode",
-          "description": "Path or command used to start the OpenCode V2 CLI."
+          "description": "OpenCode V2 executable name or absolute path, without arguments."
+        },
+        "opencodeV2.codexPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "codex",
+          "description": "Codex CLI executable name or absolute path, without arguments."
+        },
+        "opencodeV2.claudePath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "claude",
+          "description": "Claude Code executable name or absolute path, without arguments."
+        },
+        "opencodeV2.terminalLocation": {
+          "type": "string",
+          "enum": ["beside", "panel"],
+          "default": "beside",
+          "description": "Open new sessions beside the editor or in the terminal panel."
         },
         "opencodeV2.includeContextOnOpen": {
           "type": "boolean",
           "default": true,
-          "description": "Include the active file or selection as the initial prompt when opening a session."
+          "description": "Offer to insert the active file or selection when opening a session. Click Insert Reference once the CLI prompt is ready."
         },
         "opencodeV2.showStatusBar": {
           "type": "boolean",
           "default": true,
-          "description": "Show the OpenCode launcher in the status bar."
+          "description": "Show the assistant picker in the status bar."
         }
       }
     }
@@ -132,15 +195,20 @@
     "compile": "node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/**/*.test.ts",
-    "package": "npm run build && vsce package",
+    "test": "node --import tsx --test \"test/*.test.ts\"",
+    "test:integration": "npm run build && node test/integration/run.mjs",
+    "package": "vsce package --no-dependencies",
     "vscode:prepublish": "npm run build"
+  },
+  "overrides": {
+    "@vscode/vsce": { "minimatch": "^11.0.19" }
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "@types/vscode": "^1.94.0",
-    "@vscode/vsce": "^3.6.0",
-    "esbuild": "^0.25.0",
+    "@types/vscode": "1.94.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
     "tsx": "^4.20.0",
     "typescript": "^5.8.0"
   }

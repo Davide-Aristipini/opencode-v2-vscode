@@ -1,5 +1,11 @@
 .github/**
 .vscode/**
+.vscode-test/**
+.capture/**
+docs/**
+ROADMAP.md
+dist/*.map
+*.sha256
 src/**
 test/**
 node_modules/**

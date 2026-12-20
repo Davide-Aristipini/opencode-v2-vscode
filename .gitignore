@@ -1,5 +1,8 @@
 node_modules/
 dist/
+.vscode-test/
+.capture/
+*.sha256
 *.vsix
 *.log
 .DS_Store

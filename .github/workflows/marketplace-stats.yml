@@ -1,0 +1,36 @@
+name: Marketplace installs
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: marketplace-stats
+
+jobs:
+  badge:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read the public Marketplace install statistic
+        run: node scripts/marketplace-stats.mjs "$RUNNER_TEMP"
+      - name: Keep the Shields endpoint on a separate branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/marketplace-stats; then
+            git fetch --depth=1 origin marketplace-stats
+            git switch -c marketplace-stats FETCH_HEAD
+          else
+            git switch --orphan marketplace-stats
+          fi
+          cp "$RUNNER_TEMP/installs.json" .
+          git add installs.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Marketplace install count"
+          git push origin HEAD:refs/heads/marketplace-stats
