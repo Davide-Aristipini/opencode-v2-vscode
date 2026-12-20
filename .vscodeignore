@@ -4,6 +4,8 @@
 .capture/**
 docs/**
 ROADMAP.md
+CODE_OF_CONDUCT.md
+SHA256SUMS
 dist/*.map
 *.sha256
 src/**

@@ -1,7 +1,7 @@
 {
   "name": "opencode-v2-community-terminal",
   "displayName": "OpenCode V2 Community Terminal",
-  "description": "Open OpenCode V2, Codex CLI or Claude Code beside your editor. Switch sessions, resume work and insert file references from VS Code.",
+  "description": "Run OpenCode V2, Codex CLI or Claude Code beside your editor. Switch sessions, resume work and insert file references from VS Code.",
   "version": "0.2.0",
   "publisher": "OpenCodeV2Community",
   "icon": "images/icon.png",
@@ -57,17 +57,17 @@
       },
       {
         "command": "opencodeV2.openOpenCode",
-        "title": "Open OpenCode V2",
+        "title": "Launch OpenCode V2",
         "category": "OpenCode V2"
       },
       {
         "command": "opencodeV2.openCodex",
-        "title": "Open Codex CLI",
+        "title": "Launch Codex CLI",
         "category": "OpenCode V2"
       },
       {
         "command": "opencodeV2.openClaude",
-        "title": "Open Claude Code",
+        "title": "Launch Claude Code",
         "category": "OpenCode V2"
       },
       {

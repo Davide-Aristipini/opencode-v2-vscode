@@ -3,6 +3,7 @@ dist/
 .vscode-test/
 .capture/
 *.sha256
+SHA256SUMS
 *.vsix
 *.log
 .DS_Store
